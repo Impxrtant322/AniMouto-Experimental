@@ -48,6 +48,7 @@
 }
 
 .theme-dark {
+  color-scheme: dark;
   --color-background: 11 22 34;
   --color-foreground: 21 31 46;
   --color-foreground-grey: 15 22 31;
@@ -62,6 +63,7 @@
 }
 
 .theme-dark-old {
+  color-scheme: dark;
   --color-background: 39 44 56;
   --color-foreground: 31 35 45;
   --color-foreground-grey: 25 29 38;

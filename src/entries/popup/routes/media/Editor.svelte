@@ -4,7 +4,7 @@
 	import { useParams } from "svelte-navigator";
 	import { queryStore, getContextClient, mutationStore } from "@urql/svelte";
 	import Icon from "svelte-fa";
-	import { faTimes } from "@fortawesome/free-solid-svg-icons";
+	import { faTimes, faChevronDown } from "@fortawesome/free-solid-svg-icons";
 	import {
 		GetFullUserMediaListDocument,
 		GetMediaByIdDocument,
@@ -191,30 +191,34 @@
 		in:fade={{ duration: 200 }}
 	>
 		<div
-			class="relative w-full {$media.data?.MediaList?.media.bannerImage
+			class="relative w-full {$media?.data?.MediaList?.media?.bannerImage
 				? 'h-[20vh]'
 				: 'h-[24vh] -mt-[4vh]'} bg-cover bg-center"
-			style="background-image:url({$media.data?.MediaList?.media.bannerImage ||
-				$media.data?.MediaList?.media.coverImage.extraLarge})"
+			style="background-image:url({$media?.data?.MediaList?.media?.bannerImage ||
+				$media?.data?.MediaList?.media?.coverImage?.extraLarge ||
+				''})"
 		>
 			<div class="h-full w-full bg-gradient-to-b from-shadow/40 to-shadow/60" />
 
 			<div
 				class="absolute left-6 bottom-4 transform translate-y-1/2 flex items-end space-x-4"
 			>
-				<img
-					src={$media.data?.MediaList?.media.coverImage.large}
-					alt="{$media.data?.MediaList?.media.title.userPreferred} poster"
-					class="w-24 sm:w-32 rounded-xl shadow-lg border-2 border-white"
-				/>
+				{#if $media?.data?.MediaList?.media?.coverImage?.large}
+					<img
+						src={$media.data.MediaList.media.coverImage.large}
+						alt="{$media.data.MediaList.media.title?.userPreferred} poster"
+						class="w-24 sm:w-32 rounded-xl shadow-lg border-2 border-white"
+					/>
+				{/if}
 				<div class="text-text drop-shadow-md">
 					<h2 class="text-xl sm:text-2xl font-bold leading-tight">
-						{$media.data?.MediaList?.media.title.userPreferred}
+						{$media?.data?.MediaList?.media?.title?.userPreferred ?? ""}
 					</h2>
-					<p class="text-sm sm:text-base text-text-secondary">
-						{$media.data?.MediaList?.media.format} • {$media.data?.MediaList
-							?.media.status}
-					</p>
+					{#if $media?.data?.MediaList?.media}
+						<p class="text-sm sm:text-base text-text-secondary">
+							{$media.data.MediaList.media.format ?? ""} • {$media.data.MediaList.media.status ?? ""}
+						</p>
+					{/if}
 				</div>
 			</div>
 			<button
@@ -231,105 +235,128 @@
 			class:mt-16={!$extensionConfig.theme.wide}
 			class:mt-24={$extensionConfig.theme.wide}
 			style="--color-variable:{hexToRgb(
-				$media.data?.MediaList?.media.coverImage.color
+				$media?.data?.MediaList?.media?.coverImage?.color
 			) || 'var(--color-accent)'}"
 		>
+			{#if $media && !$media.fetching && ($media.error || !$media.data?.MediaList)}
+				<p class="mb-4 p-3 rounded border text-center text-sm text-text-secondary">
+					Couldn't load this entry from AniList.
+					{$media.error?.message ?? ""}
+				</p>
+			{/if}
+
 			<div class="grid grid-cols-3 gap-2">
 				<div>
-					<label class="block text-sm text-text-secondary mb-1">Status</label>
-					<select
-						bind:value={status}
-						class="w-full px-3 py-2 bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
-					>
-						{#if !status}
-							<option value="" disabled>Status</option>
-						{/if}
-						{#each Object.values(MediaListStatus) as s}
-							{#if s == "CURRENT"}
-								<option value={s}>Watching</option>
-							{:else if s == "PLANNING"}
-								<option value={s}>Plan to watch</option>
-							{:else if s == "COMPLETED"}
-								<option value={s}>Completed</option>
-							{:else if s == "REPEATING"}
-								<option value={s}>Rewatching</option>
-							{:else if s == "PAUSED"}
-								<option value={s}>Paused</option>
-							{:else if s == "DROPPED"}
-								<option value={s}>Dropped</option>
-							{:else}
-								<option value={s}>{textify(s)}</option>
+					<label for="editor-status" class="block text-sm text-text-secondary mb-1">Status</label>
+					<div class="relative">
+						<select
+							id="editor-status"
+							bind:value={status}
+							class="w-full h-10 appearance-none pl-3 pr-8 bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
+						>
+							{#if !status}
+								<option value="" disabled>Status</option>
 							{/if}
-						{/each}
-					</select>
+							{#each Object.values(MediaListStatus) as s}
+								{#if s == "CURRENT"}
+									<option value={s}>Watching</option>
+								{:else if s == "PLANNING"}
+									<option value={s}>Plan to watch</option>
+								{:else if s == "COMPLETED"}
+									<option value={s}>Completed</option>
+								{:else if s == "REPEATING"}
+									<option value={s}>Rewatching</option>
+								{:else if s == "PAUSED"}
+									<option value={s}>Paused</option>
+								{:else if s == "DROPPED"}
+									<option value={s}>Dropped</option>
+								{:else}
+									<option value={s}>{textify(s)}</option>
+								{/if}
+							{/each}
+						</select>
+						<Icon
+							icon={faChevronDown}
+							class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-text-secondary"
+						/>
+					</div>
 				</div>
 
 				<div>
-					<label class="block text-sm text-text-secondary mb-1">Score</label>
+					<label for="editor-score" class="block text-sm text-text-secondary mb-1">Score</label>
 					<input
+						id="editor-score"
 						type="number"
 						min="0"
 						max="100"
 						bind:value={score}
-						class="w-full px-3 py-2 bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
+						class="w-full h-10 px-3 bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
 					/>
 				</div>
 
 				<div>
-					<label class="block text-sm text-text-secondary mb-1"
+					<label for="editor-progress" class="block text-sm text-text-secondary mb-1"
 						>Episode Progress</label
 					>
 					<input
+						id="editor-progress"
 						type="number"
 						min="0"
 						max={maxProgress}
 						bind:value={progress}
-						class="w-full px-3 py-2 bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
+						class="w-full h-10 px-3 bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
 					/>
 				</div>
 
 				<div>
-					<label class="block text-sm text-text-secondary mb-1"
+					<label for="editor-start" class="block text-sm text-text-secondary mb-1"
 						>Start Date</label
 					>
 					<input
+						id="editor-start"
 						type="date"
 						bind:value={startDate}
-						class="w-full px-3 py-2 bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
-					/>
-				</div>
-				<div>
-					<label class="block text-sm text-text-secondary mb-1"
-						>Finish Date</label
-					>
-					<input
-						type="date"
-						bind:value={finishDate}
-						class="w-full px-3 py-2 bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
+						class="w-full h-10 px-2 text-sm bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
 					/>
 				</div>
 
 				<div>
-					<label class="block text-sm text-text-secondary mb-1"
+					<label for="editor-finish" class="block text-sm text-text-secondary mb-1"
+						>Finish Date</label
+					>
+					<input
+						id="editor-finish"
+						type="date"
+						bind:value={finishDate}
+						class="w-full h-10 px-2 text-sm bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
+					/>
+				</div>
+
+				<div>
+					<label for="editor-rewatches" class="block text-sm text-text-secondary mb-1"
 						>Total Rewatches</label
 					>
 					<input
+						id="editor-rewatches"
 						type="number"
 						min="0"
 						bind:value={rewatchCount}
-						class="w-full px-3 py-2 bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
+						class="w-full h-10 px-3 bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
 					/>
 				</div>
 			</div>
+
 			<div class="mt-4">
-				<label class="block text-sm text-text-secondary mb-1">Notes</label>
+				<label for="editor-notes" class="block text-sm text-text-secondary mb-1">Notes</label>
 				<textarea
+					id="editor-notes"
 					rows="3"
 					bind:value={notes}
 					class="w-full px-3 py-2 bg-surface dark:bg-background border rounded text-text resize-none focus:ring-2 focus:ring-variable"
 					placeholder="Type your notes…"
 				/>
 			</div>
+
 			<div class="mt-6 flex justify-end space-x-2">
 				<Button type="INFO" on:click={save} disabled={!isDirty || isSaving}
 					>{#if isSaving}Saving...{:else}Save{/if}</Button
