@@ -5,6 +5,8 @@ export const WHATS_NEW = {
   title: "What's New",
   items: [
     "FIX: List editor failing to load after changing your AniList username.",
-    "FIX: Misaligned editor sections that induced OCD."
+    "NEW: Redesigned list editor matching AniList's light/dark styling.",
+    "NEW: Custom date picker (fixes Firefox calendar opening behind the popup).",
+    "NEW: AniList-style number arrows.",
   ]
 };

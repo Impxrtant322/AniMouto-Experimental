@@ -16,6 +16,8 @@
 	import { textify, hexToRgb } from "$lib/util";
 	import Button from "$lib/components/Button.svelte";
 	import { user, extensionConfig } from "$lib/store";
+	import NumberInput from "$lib/components/NumberInput.svelte";
+	import DatePicker from "$lib/components/DatePicker.svelte";
 
 	export let entry: GetMediaByIdQuery["Media"] | null;
 
@@ -186,7 +188,7 @@
 
 	<div
 		class="relative w-full max-w-5xl mx-4
-           bg-surface dark:bg-background
+           bg-foreground
            rounded-2xl shadow-2xl overflow-hidden"
 		in:fade={{ duration: 200 }}
 	>
@@ -210,12 +212,12 @@
 						class="w-24 sm:w-32 rounded-xl shadow-lg border-2 border-white"
 					/>
 				{/if}
-				<div class="text-text drop-shadow-md">
+				<div class="text-text-400 drop-shadow-md">
 					<h2 class="text-xl sm:text-2xl font-bold leading-tight">
 						{$media?.data?.MediaList?.media?.title?.userPreferred ?? ""}
 					</h2>
 					{#if $media?.data?.MediaList?.media}
-						<p class="text-sm sm:text-base text-text-secondary">
+						<p class="text-sm sm:text-base text-text-300">
 							{$media.data.MediaList.media.format ?? ""} • {$media.data.MediaList.media.status ?? ""}
 						</p>
 					{/if}
@@ -239,7 +241,7 @@
 			) || 'var(--color-accent)'}"
 		>
 			{#if $media && !$media.fetching && ($media.error || !$media.data?.MediaList)}
-				<p class="mb-4 p-3 rounded border text-center text-sm text-text-secondary">
+				<p class="mb-4 p-3 rounded bg-background text-center text-sm text-text-300">
 					Couldn't load this entry from AniList.
 					{$media.error?.message ?? ""}
 				</p>
@@ -247,12 +249,12 @@
 
 			<div class="grid grid-cols-3 gap-2">
 				<div>
-					<label for="editor-status" class="block text-sm text-text-secondary mb-1">Status</label>
+					<label for="editor-status" class="block text-sm text-text-300 mb-1">Status</label>
 					<div class="relative">
 						<select
 							id="editor-status"
 							bind:value={status}
-							class="w-full h-10 appearance-none pl-3 pr-8 bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
+							class="w-full h-10 appearance-none pl-3 pr-8 bg-background border-0 rounded text-text-400 focus:outline-none focus:ring-2 focus:ring-variable"
 						>
 							{#if !status}
 								<option value="" disabled>Status</option>
@@ -277,82 +279,52 @@
 						</select>
 						<Icon
 							icon={faChevronDown}
-							class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-text-secondary"
+							class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-text-300"
 						/>
 					</div>
 				</div>
 
 				<div>
-					<label for="editor-score" class="block text-sm text-text-secondary mb-1">Score</label>
-					<input
-						id="editor-score"
-						type="number"
-						min="0"
-						max="100"
-						bind:value={score}
-						class="w-full h-10 px-3 bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
-					/>
+					<label for="editor-score" class="block text-sm text-text-300 mb-1">Score</label>
+					<NumberInput id="editor-score" min={0} max={100} bind:value={score} />
 				</div>
 
 				<div>
-					<label for="editor-progress" class="block text-sm text-text-secondary mb-1"
+					<label for="editor-progress" class="block text-sm text-text-300 mb-1"
 						>Episode Progress</label
 					>
-					<input
-						id="editor-progress"
-						type="number"
-						min="0"
-						max={maxProgress}
-						bind:value={progress}
-						class="w-full h-10 px-3 bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
-					/>
+					<NumberInput id="editor-progress" min={0} max={maxProgress} bind:value={progress} />
 				</div>
 
 				<div>
-					<label for="editor-start" class="block text-sm text-text-secondary mb-1"
+					<label for="editor-start" class="block text-sm text-text-300 mb-1"
 						>Start Date</label
 					>
-					<input
-						id="editor-start"
-						type="date"
-						bind:value={startDate}
-						class="w-full h-10 px-2 text-sm bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
-					/>
+					<DatePicker id="editor-start" bind:value={startDate} />
 				</div>
 
 				<div>
-					<label for="editor-finish" class="block text-sm text-text-secondary mb-1"
+					<label for="editor-finish" class="block text-sm text-text-300 mb-1"
 						>Finish Date</label
 					>
-					<input
-						id="editor-finish"
-						type="date"
-						bind:value={finishDate}
-						class="w-full h-10 px-2 text-sm bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
-					/>
+					<DatePicker id="editor-finish" bind:value={finishDate} />
 				</div>
 
 				<div>
-					<label for="editor-rewatches" class="block text-sm text-text-secondary mb-1"
+					<label for="editor-rewatches" class="block text-sm text-text-300 mb-1"
 						>Total Rewatches</label
 					>
-					<input
-						id="editor-rewatches"
-						type="number"
-						min="0"
-						bind:value={rewatchCount}
-						class="w-full h-10 px-3 bg-surface dark:bg-background border rounded text-text focus:ring-2 focus:ring-variable"
-					/>
+					<NumberInput id="editor-rewatches" min={0} bind:value={rewatchCount} />
 				</div>
 			</div>
 
 			<div class="mt-4">
-				<label for="editor-notes" class="block text-sm text-text-secondary mb-1">Notes</label>
+				<label for="editor-notes" class="block text-sm text-text-300 mb-1">Notes</label>
 				<textarea
 					id="editor-notes"
 					rows="3"
 					bind:value={notes}
-					class="w-full px-3 py-2 bg-surface dark:bg-background border rounded text-text resize-none focus:ring-2 focus:ring-variable"
+					class="w-full px-3 py-2 bg-background border-0 rounded text-text-400 focus:outline-none resize-none focus:ring-2 focus:ring-variable"
 					placeholder="Type your notes…"
 				/>
 			</div>
