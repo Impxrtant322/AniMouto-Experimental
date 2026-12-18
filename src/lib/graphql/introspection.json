@@ -332,6 +332,13 @@
                   "kind": "SCALAR",
                   "name": "Any"
                 }
+              },
+              {
+                "name": "htmlVersion",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
               }
             ]
           },
@@ -935,6 +942,13 @@
                   "kind": "SCALAR",
                   "name": "Any"
                 }
+              },
+              {
+                "name": "htmlVersion",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
               }
             ]
           },
@@ -951,6 +965,15 @@
             "type": {
               "kind": "SCALAR",
               "name": "Any"
+            },
+            "args": []
+          },
+          {
+            "name": "height",
+            "type": {
+              "kind": "OBJECT",
+              "name": "Height",
+              "ofType": null
             },
             "args": []
           },
@@ -1354,11 +1377,33 @@
             "args": []
           },
           {
+            "name": "categories",
+            "type": {
+              "kind": "LIST",
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Any"
+              }
+            },
+            "args": []
+          },
+          {
             "name": "character",
             "type": {
               "kind": "OBJECT",
               "name": "Character",
               "ofType": null
+            },
+            "args": []
+          },
+          {
+            "name": "clearedFields",
+            "type": {
+              "kind": "LIST",
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Any"
+              }
             },
             "args": []
           },
@@ -1736,6 +1781,138 @@
       },
       {
         "kind": "OBJECT",
+        "name": "FollowRequestAcceptedNotification",
+        "fields": [
+          {
+            "name": "context",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
+            "name": "id",
+            "type": {
+              "kind": "NON_NULL",
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Any"
+              }
+            },
+            "args": []
+          },
+          {
+            "name": "type",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
+            "name": "user",
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "args": []
+          },
+          {
+            "name": "userId",
+            "type": {
+              "kind": "NON_NULL",
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Any"
+              }
+            },
+            "args": []
+          }
+        ],
+        "interfaces": []
+      },
+      {
+        "kind": "OBJECT",
+        "name": "FollowRequestNotification",
+        "fields": [
+          {
+            "name": "context",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
+            "name": "id",
+            "type": {
+              "kind": "NON_NULL",
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Any"
+              }
+            },
+            "args": []
+          },
+          {
+            "name": "pending",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
+            "name": "type",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
+            "name": "user",
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "args": []
+          },
+          {
+            "name": "userId",
+            "type": {
+              "kind": "NON_NULL",
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Any"
+              }
+            },
+            "args": []
+          }
+        ],
+        "interfaces": []
+      },
+      {
+        "kind": "OBJECT",
         "name": "FollowingNotification",
         "fields": [
           {
@@ -1880,6 +2057,63 @@
           },
           {
             "name": "timeWatched",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          }
+        ],
+        "interfaces": []
+      },
+      {
+        "kind": "OBJECT",
+        "name": "Height",
+        "fields": [
+          {
+            "name": "initial",
+            "type": {
+              "kind": "OBJECT",
+              "name": "HeightValue",
+              "ofType": null
+            },
+            "args": []
+          },
+          {
+            "name": "max",
+            "type": {
+              "kind": "OBJECT",
+              "name": "HeightValue",
+              "ofType": null
+            },
+            "args": []
+          },
+          {
+            "name": "min",
+            "type": {
+              "kind": "OBJECT",
+              "name": "HeightValue",
+              "ofType": null
+            },
+            "args": []
+          }
+        ],
+        "interfaces": []
+      },
+      {
+        "kind": "OBJECT",
+        "name": "HeightValue",
+        "fields": [
+          {
+            "name": "imperial",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
+            "name": "metric",
             "type": {
               "kind": "SCALAR",
               "name": "Any"
@@ -2348,6 +2582,13 @@
                 }
               },
               {
+                "name": "filter",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
                 "name": "sort",
                 "type": {
                   "kind": "LIST",
@@ -2443,6 +2684,18 @@
                 }
               }
             ]
+          },
+          {
+            "name": "followRequests",
+            "type": {
+              "kind": "LIST",
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "User",
+                "ofType": null
+              }
+            },
+            "args": []
           },
           {
             "name": "followers",
@@ -3104,6 +3357,34 @@
                   "kind": "SCALAR",
                   "name": "Any"
                 }
+              },
+              {
+                "name": "weightedScore",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_greater",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_lesser",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_not",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
               }
             ]
           },
@@ -3326,6 +3607,13 @@
             "args": [
               {
                 "name": "assigneeId",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "filter",
                 "type": {
                   "kind": "SCALAR",
                   "name": "Any"
@@ -3572,6 +3860,34 @@
                   "kind": "SCALAR",
                   "name": "Any"
                 }
+              },
+              {
+                "name": "weightedScore",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_greater",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_lesser",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_not",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
               }
             ]
           },
@@ -3630,6 +3946,39 @@
             ]
           },
           {
+            "name": "mutualFollowers",
+            "type": {
+              "kind": "LIST",
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "User",
+                "ofType": null
+              }
+            },
+            "args": [
+              {
+                "name": "sort",
+                "type": {
+                  "kind": "LIST",
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "Any"
+                  }
+                }
+              },
+              {
+                "name": "userId",
+                "type": {
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "Any"
+                  }
+                }
+              }
+            ]
+          },
+          {
             "name": "notifications",
             "type": {
               "kind": "LIST",
@@ -3674,6 +4023,26 @@
               "ofType": null
             },
             "args": []
+          },
+          {
+            "name": "recentlyRepliedActivities",
+            "type": {
+              "kind": "LIST",
+              "ofType": {
+                "kind": "UNION",
+                "name": "ActivityUnion",
+                "ofType": null
+              }
+            },
+            "args": [
+              {
+                "name": "userId",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              }
+            ]
           },
           {
             "name": "recommendations",
@@ -3881,6 +4250,18 @@
             ]
           },
           {
+            "name": "sentFollowRequests",
+            "type": {
+              "kind": "LIST",
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "User",
+                "ofType": null
+              }
+            },
+            "args": []
+          },
+          {
             "name": "staff",
             "type": {
               "kind": "LIST",
@@ -3964,6 +4345,13 @@
             "args": [
               {
                 "name": "assigneeId",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "filter",
                 "type": {
                   "kind": "SCALAR",
                   "name": "Any"
@@ -5202,6 +5590,14 @@
           },
           {
             "name": "volumes",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
+            "name": "weightedScore",
             "type": {
               "kind": "SCALAR",
               "name": "Any"
@@ -6468,6 +6864,17 @@
             "args": []
           },
           {
+            "name": "categories",
+            "type": {
+              "kind": "LIST",
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Any"
+              }
+            },
+            "args": []
+          },
+          {
             "name": "changes",
             "type": {
               "kind": "LIST",
@@ -7168,6 +7575,14 @@
               }
             },
             "args": []
+          },
+          {
+            "name": "weightedScore",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
           }
         ],
         "interfaces": []
@@ -7326,6 +7741,13 @@
             "args": [
               {
                 "name": "asHtml",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "htmlVersion",
                 "type": {
                   "kind": "SCALAR",
                   "name": "Any"
@@ -7493,6 +7915,57 @@
         "name": "Mutation",
         "fields": [
           {
+            "name": "ApproveFollowRequest",
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "args": [
+              {
+                "name": "userId",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              }
+            ]
+          },
+          {
+            "name": "CancelFollowRequest",
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "args": [
+              {
+                "name": "userId",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              }
+            ]
+          },
+          {
+            "name": "DeclineFollowRequest",
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "args": [
+              {
+                "name": "userId",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              }
+            ]
+          },
+          {
             "name": "DeleteActivity",
             "type": {
               "kind": "OBJECT",
@@ -7543,6 +8016,23 @@
               },
               {
                 "name": "type",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              }
+            ]
+          },
+          {
+            "name": "DeleteFollower",
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "args": [
+              {
+                "name": "userId",
                 "type": {
                   "kind": "SCALAR",
                   "name": "Any"
@@ -8623,6 +9113,13 @@
                 }
               },
               {
+                "name": "displayAdultActivities",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
                 "name": "displayAdultContent",
                 "type": {
                   "kind": "SCALAR",
@@ -8631,6 +9128,20 @@
               },
               {
                 "name": "donatorBadge",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "includeAdultContentInQuickSearch",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "includeAdultContentInSearch",
                 "type": {
                   "kind": "SCALAR",
                   "name": "Any"
@@ -8765,6 +9276,14 @@
           {
             "kind": "OBJECT",
             "name": "CharacterSubmissionUpdateNotification"
+          },
+          {
+            "kind": "OBJECT",
+            "name": "FollowRequestAcceptedNotification"
+          },
+          {
+            "kind": "OBJECT",
+            "name": "FollowRequestNotification"
           },
           {
             "kind": "OBJECT",
@@ -9319,6 +9838,18 @@
                 }
               }
             ]
+          },
+          {
+            "name": "followRequests",
+            "type": {
+              "kind": "LIST",
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "User",
+                "ofType": null
+              }
+            },
+            "args": []
           },
           {
             "name": "followers",
@@ -9980,6 +10511,34 @@
                   "kind": "SCALAR",
                   "name": "Any"
                 }
+              },
+              {
+                "name": "weightedScore",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_greater",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_lesser",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_not",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
               }
             ]
           },
@@ -10383,6 +10942,67 @@
                   "kind": "SCALAR",
                   "name": "Any"
                 }
+              },
+              {
+                "name": "weightedScore",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_greater",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_lesser",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_not",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              }
+            ]
+          },
+          {
+            "name": "mutualFollowers",
+            "type": {
+              "kind": "LIST",
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "User",
+                "ofType": null
+              }
+            },
+            "args": [
+              {
+                "name": "sort",
+                "type": {
+                  "kind": "LIST",
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "Any"
+                  }
+                }
+              },
+              {
+                "name": "userId",
+                "type": {
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "Any"
+                  }
+                }
               }
             ]
           },
@@ -10561,6 +11181,18 @@
                 }
               }
             ]
+          },
+          {
+            "name": "sentFollowRequests",
+            "type": {
+              "kind": "LIST",
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "User",
+                "ofType": null
+              }
+            },
+            "args": []
           },
           {
             "name": "staff",
@@ -11475,6 +12107,15 @@
             ]
           },
           {
+            "name": "FollowRequest",
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "args": []
+          },
+          {
             "name": "Follower",
             "type": {
               "kind": "OBJECT",
@@ -11577,6 +12218,13 @@
               "ofType": null
             },
             "args": [
+              {
+                "name": "htmlVersion",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
               {
                 "name": "markdown",
                 "type": {
@@ -12149,6 +12797,34 @@
               },
               {
                 "name": "volumes_lesser",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_greater",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_lesser",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_not",
                 "type": {
                   "kind": "SCALAR",
                   "name": "Any"
@@ -12736,6 +13412,64 @@
                   "kind": "SCALAR",
                   "name": "Any"
                 }
+              },
+              {
+                "name": "weightedScore",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_greater",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_lesser",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "weightedScore_not",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              }
+            ]
+          },
+          {
+            "name": "MutualFollower",
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "args": [
+              {
+                "name": "sort",
+                "type": {
+                  "kind": "LIST",
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "Any"
+                  }
+                }
+              },
+              {
+                "name": "userId",
+                "type": {
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "Any"
+                  }
+                }
               }
             ]
           },
@@ -12920,6 +13654,15 @@
                 }
               }
             ]
+          },
+          {
+            "name": "SentFollowRequest",
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "args": []
           },
           {
             "name": "SiteStatistics",
@@ -13426,6 +14169,15 @@
         "name": "Report",
         "fields": [
           {
+            "name": "assignee",
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "args": []
+          },
+          {
             "name": "cleared",
             "type": {
               "kind": "SCALAR",
@@ -13494,6 +14246,13 @@
             "args": [
               {
                 "name": "asHtml",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "htmlVersion",
                 "type": {
                   "kind": "SCALAR",
                   "name": "Any"
@@ -14283,6 +15042,13 @@
                   "kind": "SCALAR",
                   "name": "Any"
                 }
+              },
+              {
+                "name": "htmlVersion",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
               }
             ]
           },
@@ -14299,6 +15065,15 @@
             "type": {
               "kind": "SCALAR",
               "name": "Any"
+            },
+            "args": []
+          },
+          {
+            "name": "height",
+            "type": {
+              "kind": "OBJECT",
+              "name": "Height",
+              "ofType": null
             },
             "args": []
           },
@@ -14682,6 +15457,14 @@
         "name": "StaffRoleType",
         "fields": [
           {
+            "name": "characterName",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
             "name": "dubGroup",
             "type": {
               "kind": "SCALAR",
@@ -14759,6 +15542,28 @@
               "kind": "OBJECT",
               "name": "User",
               "ofType": null
+            },
+            "args": []
+          },
+          {
+            "name": "categories",
+            "type": {
+              "kind": "LIST",
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Any"
+              }
+            },
+            "args": []
+          },
+          {
+            "name": "clearedFields",
+            "type": {
+              "kind": "LIST",
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Any"
+              }
             },
             "args": []
           },
@@ -15339,6 +16144,13 @@
                   "kind": "SCALAR",
                   "name": "Any"
                 }
+              },
+              {
+                "name": "htmlVersion",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
               }
             ]
           },
@@ -15383,6 +16195,13 @@
             "args": [
               {
                 "name": "asHtml",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "htmlVersion",
                 "type": {
                   "kind": "SCALAR",
                   "name": "Any"
@@ -15640,6 +16459,13 @@
             "args": [
               {
                 "name": "asHtml",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
+              },
+              {
+                "name": "htmlVersion",
                 "type": {
                   "kind": "SCALAR",
                   "name": "Any"
@@ -16236,6 +17062,13 @@
                   "kind": "SCALAR",
                   "name": "Any"
                 }
+              },
+              {
+                "name": "htmlVersion",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Any"
+                }
               }
             ]
           },
@@ -16325,6 +17158,14 @@
             "args": []
           },
           {
+            "name": "isFollowRequested",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
             "name": "isFollower",
             "type": {
               "kind": "SCALAR",
@@ -16334,6 +17175,14 @@
           },
           {
             "name": "isFollowing",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
+            "name": "isLocked",
             "type": {
               "kind": "SCALAR",
               "name": "Any"
@@ -16397,6 +17246,14 @@
                 "name": "UserPreviousName",
                 "ofType": null
               }
+            },
+            "args": []
+          },
+          {
+            "name": "privacy",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
             },
             "args": []
           },
@@ -16796,7 +17653,15 @@
         "name": "UserModData",
         "fields": [
           {
-            "name": "alts",
+            "name": "bans",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
+            "name": "browserAlts",
             "type": {
               "kind": "LIST",
               "ofType": {
@@ -16804,14 +17669,6 @@
                 "name": "User",
                 "ofType": null
               }
-            },
-            "args": []
-          },
-          {
-            "name": "bans",
-            "type": {
-              "kind": "SCALAR",
-              "name": "Any"
             },
             "args": []
           },
@@ -16840,10 +17697,14 @@
             "args": []
           },
           {
-            "name": "privacy",
+            "name": "ipAlts",
             "type": {
-              "kind": "SCALAR",
-              "name": "Any"
+              "kind": "LIST",
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "User",
+                "ofType": null
+              }
             },
             "args": []
           }
@@ -16883,7 +17744,31 @@
             "args": []
           },
           {
+            "name": "displayAdultActivities",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
             "name": "displayAdultContent",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
+            "name": "includeAdultContentInQuickSearch",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Any"
+            },
+            "args": []
+          },
+          {
+            "name": "includeAdultContentInSearch",
             "type": {
               "kind": "SCALAR",
               "name": "Any"

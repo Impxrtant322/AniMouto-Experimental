@@ -33,8 +33,8 @@
 
 	$: currentId = entry?.id;
 	$: listId = entry?.mediaListEntry.id;
-	$: name = $user?.name;
-	$: if (currentId && name) {
+	$: userId = $user?.id;
+	$: if (currentId && userId > 0) {
 		getData();
 	}
 
@@ -42,7 +42,7 @@
 		media = queryStore({
 			client,
 			query: GetFullUserMediaListDocument,
-			variables: { userName: name, mediaId: currentId },
+			variables: { userId, mediaId: currentId },
 			requestPolicy: "network-only",
 		});
 		initialized = false;
@@ -66,32 +66,32 @@
 	};
 
 	$: if ($media.data?.MediaList && !initialized) {
-		status = $media.data?.MediaList.status || null;
-		score = $media.data?.MediaList.score || 0;
-		progress = $media.data?.MediaList.progress || 0;
-		rewatchCount = $media.data?.MediaList.repeat || 0;
-		notes = $media.data?.MediaList.notes || "";
-		totalEpisodes = $media.data?.MediaList.media.episodes || $media.data?.MediaList.media.chapters || 5000
+		status = $media.data?.MediaList?.status || null;
+		score = $media.data?.MediaList?.score || 0;
+		progress = $media.data?.MediaList?.progress || 0;
+		rewatchCount = $media.data?.MediaList?.repeat || 0;
+		notes = $media.data?.MediaList?.notes || "";
+		totalEpisodes = $media.data?.MediaList?.media.episodes || $media.data?.MediaList?.media.chapters || 5000
 
 		if(status == MediaListStatus.CURRENT) {
 			isWatching = true;
 		}
 
-		if ($media.data?.MediaList.media.nextAiringEpisode?.episode) {
-			maxProgress = $media.data?.MediaList.media.nextAiringEpisode?.episode - 1;
+		if ($media.data?.MediaList?.media.nextAiringEpisode?.episode) {
+			maxProgress = $media.data?.MediaList?.media.nextAiringEpisode?.episode - 1;
 		} else {
 			maxProgress =
-				$media.data?.MediaList.media.episodes ||
-				$media.data?.MediaList.media.chapters ||
+				$media.data?.MediaList?.media.episodes ||
+				$media.data?.MediaList?.media.chapters ||
 				undefined;
 		}
 
-		let { day, month, year } = $media.data?.MediaList.startedAt ?? {};
+		let { day, month, year } = $media.data?.MediaList?.startedAt ?? {};
 		if (day && month && year) {
 			startDate = `${year}-${fmt(month)}-${fmt(day)}`;
 		}
 
-		let { day2, month2, year2 } = $media.data?.MediaList.completedAt ?? {};
+		let { day2, month2, year2 } = $media.data?.MediaList?.completedAt ?? {};
 		if (day2 && month2 && year2) {
 			finishDate = `${year2}-${fmt(month2)}-${fmt(day2)}`;
 		}
@@ -191,11 +191,11 @@
 		in:fade={{ duration: 200 }}
 	>
 		<div
-			class="relative w-full {$media.data?.MediaList.media.bannerImage
+			class="relative w-full {$media.data?.MediaList?.media.bannerImage
 				? 'h-[20vh]'
 				: 'h-[24vh] -mt-[4vh]'} bg-cover bg-center"
-			style="background-image:url({$media.data?.MediaList.media.bannerImage ||
-				$media.data?.MediaList.media.coverImage.extraLarge})"
+			style="background-image:url({$media.data?.MediaList?.media.bannerImage ||
+				$media.data?.MediaList?.media.coverImage.extraLarge})"
 		>
 			<div class="h-full w-full bg-gradient-to-b from-shadow/40 to-shadow/60" />
 
@@ -203,17 +203,17 @@
 				class="absolute left-6 bottom-4 transform translate-y-1/2 flex items-end space-x-4"
 			>
 				<img
-					src={$media.data?.MediaList.media.coverImage.large}
-					alt="{$media.data?.MediaList.media.title.userPreferred} poster"
+					src={$media.data?.MediaList?.media.coverImage.large}
+					alt="{$media.data?.MediaList?.media.title.userPreferred} poster"
 					class="w-24 sm:w-32 rounded-xl shadow-lg border-2 border-white"
 				/>
 				<div class="text-text drop-shadow-md">
 					<h2 class="text-xl sm:text-2xl font-bold leading-tight">
-						{$media.data?.MediaList.media.title.userPreferred}
+						{$media.data?.MediaList?.media.title.userPreferred}
 					</h2>
 					<p class="text-sm sm:text-base text-text-secondary">
-						{$media.data?.MediaList.media.format} • {$media.data?.MediaList
-							.media.status}
+						{$media.data?.MediaList?.media.format} • {$media.data?.MediaList
+							?.media.status}
 					</p>
 				</div>
 			</div>
@@ -231,7 +231,7 @@
 			class:mt-16={!$extensionConfig.theme.wide}
 			class:mt-24={$extensionConfig.theme.wide}
 			style="--color-variable:{hexToRgb(
-				$media.data?.MediaList.media.coverImage.color
+				$media.data?.MediaList?.media.coverImage.color
 			) || 'var(--color-accent)'}"
 		>
 			<div class="grid grid-cols-3 gap-2">

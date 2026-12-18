@@ -4,8 +4,6 @@ export const WHATS_NEW = {
   version: version,
   title: "What's New",
   items: [
-    "NEW: Support for submission notifications (media, staff, and character reviews).",
-    "FIX: \"Unknown notification type\" error when receiving submission updates.",
-    "FIX: Minor notification text grammar and spelling corrections."
+    "FIX: List editor failing to load after changing your AniList username."
   ]
 };
