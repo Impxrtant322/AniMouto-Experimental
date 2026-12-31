@@ -10,8 +10,15 @@ As the original developer of this application has said that they are focusing on
 I have decided to take on the challenge of maintaining this project for years to come. If you have questions, pop into my [discord server](https://discord.gg/bpEGPyH55Q) and @ Genesis.
 
 Some notable changes and updates:
-1. Finally added the anime editor, so you can edit your anime statuses directly from the web extension.
-2. Fixed notifications tab from being blank.
+1. **Anime list editor:** edit your anime statuses, progress, scores and dates directly from the extension, with a redesign that matches AniList's light/dark styling.
+2. **Smart status updates:** automatically marks a show "Completed" when you finish the last episode (and reverts to "Watching" if you change your mind), just like AniList's own editor.
+3. **Fixed blank notifications tab**, plus support for submission review notifications (including moderator notes and accepted/rejected status).
+4. **External links button** on each media list entry to jump straight to its AniList page (can be turned off in settings).
+5. **"What's New" pop-up** that shows what changed after each update (can also be turned off).
+6. **Username-proof editor:** now uses your AniList user ID, so changing your username no longer breaks it.
+7. **Custom date picker** that fixes the Firefox calendar opening behind the popup.
+
+See the full changelog in [Releases](https://github.com/Impxrtant322/AniMouto-Experimental/releases).
 
 #### Click below to get your respective extension from their web store:
 
