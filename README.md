@@ -2,7 +2,9 @@
 
 <a><img align="right" src="https://animouto.moe/logo_128px_bg.png"></a>
 
-### Experimental version of AniMouto with new features and bug fixes. NOT THE ORIGINAL, DEVELOPED SEPERATELY.
+### Experimental version of AniMouto with new features and bug fixes. NOT THE ORIGINAL, DEVELOPED SEPARATELY.
+
+AniMouto Experimental is a continuation of [AniMouto](https://github.com/TehNut/AniMouto) by **Bicky** ([TehNut](https://github.com/TehNut)), **maintained with permission from the original developer.**
 
 As the original developer of this application has said that they are focusing on other projects and not this,
 I have decided to take on the challenge of maintaining this project for years to come. If you have questions, pop into my [discord server](https://discord.gg/bpEGPyH55Q) and @ Genesis.
@@ -19,7 +21,7 @@ Some notable changes and updates:
 
 (YOU DO NOT NEED THE ORIGINAL ANIMOUTO EXTENSION FOR THIS EXTENSION TO WORK)
 
-### The original owner reserves all rights to this application and may request for this repository to be privated.
+### All credit for the original design and codebase goes to Bicky. The original developer may request changes to, or the privating of, this repository at any time.
 
 ### AniMouto original description:
 
@@ -29,7 +31,7 @@ AniMouto is designed to feel like a true extension to AniList by providing a ver
 
 ## Images
 
-<img src="https://animouto.moe/preview/list.png" width="280"> <img src="https://animouto.moe/preview/search.png" width="280"> <img src="https://animouto.moe/preview/details.png" width="280"> <img src="https://animouto.moe/preview/notifications.png" width="280"> <img src="https://github.com/Impxrtant322/AniMouto-Experimental/blob/master/public/images/animoutoEditor.png" width="280">
+<img src="https://animouto.moe/preview/list.png" width="280"> <img src="https://animouto.moe/preview/search.png" width="280"> <img src="https://animouto.moe/preview/details.png" width="280"> <img src="https://animouto.moe/preview/notifications.png" width="280"> <img src="public/images/animoutoEditor.png" width="280">
 
 ## Contributing
 
@@ -39,7 +41,7 @@ Run these commands to get the project locally:
 
 ```sh
 git clone https://github.com/Impxrtant322/AniMouto-Experimental.git # or clone your own fork
-cd AniMouto
+cd AniMouto-Experimental
 npm install
 npm run codegen:graphql
 ```
